@@ -173,7 +173,7 @@ const CATEGORIES = {
     titleAccent: "Egg Foo", titleRest: "Young",
     zhSubtitle: "芙 蓉 蛋",
     lede: "Egg pancakes folded around your protein, finished in light gravy.",
-    sizing: "either", // most EFY items are fixed-price in the API; "either" handles both
+    sizing: "fixed", // API: all items have `price`, no Pint/Quart
     rice: "fried-only",
   },
   "mei-fun": {
@@ -183,7 +183,7 @@ const CATEGORIES = {
     titleAccent: "Mei Fun", titleRest: "",
     zhSubtitle: "米 粉",
     lede: "Thin rice vermicelli, stir-fried with your choice of protein.",
-    sizing: "sized",
+    sizing: "fixed", // API: all items have `price`, no Pint/Quart
   },
   udon: {
     label: "Udon", zh: "烏冬", endpoint: "/api/udon",
@@ -192,7 +192,7 @@ const CATEGORIES = {
     titleAccent: "Udon", titleRest: "",
     zhSubtitle: "烏 冬",
     lede: "Thick chewy wheat noodles in broth or stir-fried.",
-    sizing: "sized",
+    sizing: "fixed", // API: all items have `price`, no Pint/Quart
   },
   "mu-shu": {
     label: "Mu Shu", zh: "木須", endpoint: "/api/mushu",
@@ -201,7 +201,7 @@ const CATEGORIES = {
     titleAccent: "Mu Shu", titleRest: "",
     zhSubtitle: "木 須",
     lede: "Stir-fried protein with vegetables, served with thin pancakes.",
-    sizing: "sized",
+    sizing: "fixed", // API: all items have `price`, no Pint/Quart
     rice: "fried-only",
   },
   diet: {

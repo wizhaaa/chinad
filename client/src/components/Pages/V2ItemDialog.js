@@ -131,8 +131,18 @@ function V2ItemDialog({item, category, onClose}) {
   }, [onClose]);
 
   const handleAdd = () => {
-    const options = {type: cat.type};
-    if (isSized) options.size = size;
+    // Only include `type` in options for Lunch/Dinner — those have email
+    // abbreviations ("L"/"#") the kitchen relies on. Everything else
+    // doesn't need a category label on the ticket; the dish name is
+    // already category-specific (e.g. "Beef with Broccoli").
+    const options = {};
+    if (cat.type === "Lunch" || cat.type === "Dinner") {
+      options.type = cat.type;
+    }
+    // v1 email template (MyEmail.js) reads `sizeValue` and turns it into
+    // "Pt." / "Qt." abbreviations. Keep that key name so emails stay
+    // formatted the way the kitchen relies on.
+    if (isSized) options.sizeValue = size;
     if (showRice) options.riceValue = riceValue;
     if (showSide) options.sideValue = sideValue;
     if (showCmStyle) options.style = cmStyle;

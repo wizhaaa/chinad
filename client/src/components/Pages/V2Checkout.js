@@ -3,6 +3,7 @@ import {Helmet} from "react-helmet";
 import V2Wordmark from "./V2Wordmark";
 import {Link, useHistory} from "react-router-dom";
 import {useCartContext} from "../CartContext";
+import useStoreOpen from "../hooks/useStoreOpen";
 import {renderEmail} from "react-html-email";
 import api from "../api";
 import MyEmail from "./MyEmail";
@@ -15,6 +16,7 @@ const TAX_RATE = 0.06;
 function V2Checkout() {
   const {cart, setCart, setPrevOrder, orderPaid} = useCartContext();
   const history = useHistory();
+  const store = useStoreOpen();
 
   const [step, setStep] = useState(1); // 1 = info, 2 = payment
   const [name, setName] = useState("");
@@ -70,6 +72,10 @@ function V2Checkout() {
   };
 
   const submitInPerson = async () => {
+    if (!store.isOpen) {
+      setErrMsg(store.reason + (store.nextOpenFormatted ? ` Back open ${store.nextOpenFormatted}.` : ""));
+      return;
+    }
     if (!name || !email || !phone) {
       setErrMsg("Please fill out all required fields.");
       return;
@@ -101,6 +107,10 @@ function V2Checkout() {
 
   const goToPayment = (e) => {
     e?.preventDefault();
+    if (!store.isOpen) {
+      setErrMsg(store.reason + (store.nextOpenFormatted ? ` Back open ${store.nextOpenFormatted}.` : ""));
+      return;
+    }
     if (!name || !email || !phone) {
       setErrMsg("Please fill out all required fields.");
       return;
@@ -134,6 +144,12 @@ function V2Checkout() {
       </div>
 
       <main className="v2-container v2-cart-main">
+        {!store.isOpen && (
+          <div className="v2-store-closed v2-store-closed--banner">
+            <strong>{store.reason}</strong>
+            {store.nextOpenFormatted && <> Back open {store.nextOpenFormatted}.</>}
+          </div>
+        )}
         <div className="v2-eyebrow">
           <span className="v2-eyebrow-rule" />
           {step === 1 ? "Step 1 of 2 · Your details" : "Step 2 of 2 · Payment"}

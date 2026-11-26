@@ -2,6 +2,7 @@ import React, {useState, useEffect, useRef} from "react";
 import {Helmet} from "react-helmet";
 import V2FooterWordmark from "./V2FooterWordmark";
 import V2Wordmark from "./V2Wordmark";
+import useStoreOpen from "../hooks/useStoreOpen";
 import "./V2Home.css";
 
 /**
@@ -78,6 +79,7 @@ function V2Home() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [mouse, setMouse] = useState({x: 0, y: 0});
   const stageRef = useRef(null);
+  const store = useStoreOpen();
 
   // mouse parallax for the 3D scene — tracks mouse anywhere in the window,
   // computing rotation relative to the stage's center on screen.
@@ -170,6 +172,16 @@ function V2Home() {
         </a>
       </div>
 
+      {/* closed banner — passive notice on home if we're not taking orders */}
+      {!store.isOpen && (
+        <div className="v2-container">
+          <div className="v2-store-closed v2-store-closed--banner">
+            <strong>{store.reason}</strong>
+            {store.nextOpenFormatted && <> See you {store.nextOpenFormatted}.</>}
+          </div>
+        </div>
+      )}
+
       {/* ===== HERO ===== */}
       <section className="v2-container v2-hero">
         <div className="v2-hero-copy">
@@ -178,13 +190,13 @@ function V2Home() {
             Forest Hill, Maryland · Since 2004
           </div>
           <h1 className="v2-hero-title">
-            Authentic Chinese cuisine, <em>thoughtfully</em> prepared.
+            Classic Chinese cuisine, <em>thoughtfully</em> prepared.
           </h1>
           <p className="v2-hero-zh">细 致 · 用 心 · 待 客</p>
           <p className="v2-hero-lede">
-            A neighborhood kitchen serving the recipes our family has refined
+            A neighborhood kitchen serving recipes the family has refined
             for decades. Hand-crafted dumplings, slow-simmered broths, and
-            dishes you'll remember on the way home.
+            dishes to warm your soul.
           </p>
           <div className="v2-cta-row">
             <a className="v2-cta-primary" href="/menu/dinner">

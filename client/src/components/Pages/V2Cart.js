@@ -3,6 +3,7 @@ import {Helmet} from "react-helmet";
 import V2Wordmark from "./V2Wordmark";
 import {Link, useHistory} from "react-router-dom";
 import {useCartContext} from "../CartContext";
+import useStoreOpen from "../hooks/useStoreOpen";
 import "./V2Home.css";
 import "./V2Menu.css";
 
@@ -11,6 +12,7 @@ const TAX_RATE = 0.06;
 function V2Cart() {
   const {cart, setCart} = useCartContext();
   const history = useHistory();
+  const store = useStoreOpen();
 
   const fmt = new Intl.NumberFormat("en-US", {
     style: "currency",
@@ -55,6 +57,12 @@ function V2Cart() {
       </div>
 
       <main className="v2-container v2-cart-main">
+        {!store.isOpen && (
+          <div className="v2-store-closed v2-store-closed--banner">
+            <strong>{store.reason}</strong>
+            {store.nextOpenFormatted && <> Back open {store.nextOpenFormatted}.</>}
+          </div>
+        )}
         <div className="v2-eyebrow">
           <span className="v2-eyebrow-rule" />
           Your order
@@ -155,11 +163,20 @@ function V2Cart() {
                 <span>{fmt.format(total)}</span>
               </div>
 
+              {!store.isOpen && (
+                <div className="v2-store-closed">
+                  <strong>{store.reason}</strong>
+                  {store.nextOpenFormatted && (
+                    <span> Back open {store.nextOpenFormatted}.</span>
+                  )}
+                </div>
+              )}
               <button
                 className="v2-cta-primary v2-cart-checkout"
                 onClick={() => history.push("/checkout")}
+                disabled={!store.isOpen}
               >
-                Checkout →
+                {store.isOpen ? "Checkout →" : "Closed"}
               </button>
 
               <Link className="v2-cta-text v2-cart-back" to="/menu/dinner">
@@ -179,9 +196,14 @@ function V2Cart() {
 
 function labelize(key) {
   return ({
+    sizeValue: "Size",
     riceValue: "Rice",
     sideValue: "Side",
     meatValue: "Protein",
+    sauceValue: "Sauce",
+    style: "Style",
+    dumplingStyle: "Style",
+    dumplingFilling: "Filling",
   })[key] || key;
 }
 

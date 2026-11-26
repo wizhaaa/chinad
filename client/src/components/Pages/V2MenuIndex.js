@@ -44,6 +44,16 @@ const SECTIONS = [
       {key: "chow-mein",  label: "Chow Mein",      zh: "炒麵",  desc: "Crispy stir-fried noodles"},
       {key: "fried-rice", label: "Fried Rice",     zh: "炒飯",  desc: "Wok-tossed with egg and scallion"},
       {key: "egg-foo",    label: "Egg Foo Young",  zh: "芙蓉蛋", desc: "Egg pancakes in light gravy"},
+      {key: "mei-fun",    label: "Mei Fun",        zh: "米粉",  desc: "Thin rice vermicelli"},
+      {key: "udon",       label: "Udon",           zh: "烏冬",  desc: "Thick chewy wheat noodles"},
+      {key: "mu-shu",     label: "Mu Shu",         zh: "木須",  desc: "Stir-fried with pancakes"},
+    ],
+  },
+  {
+    title: "Lighter",
+    zh: "輕食",
+    items: [
+      {key: "diet",       label: "Diet",           zh: "輕食",  desc: "Steamed, lighter sauces"},
     ],
   },
   {

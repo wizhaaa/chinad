@@ -157,10 +157,14 @@ function V2Confirmation() {
 
 function labelize(key) {
   return ({
+    sizeValue: "Size",
     riceValue: "Rice",
     sideValue: "Side",
     meatValue: "Protein",
-    size: "Size",
+    sauceValue: "Sauce",
+    style: "Style",
+    dumplingStyle: "Style",
+    dumplingFilling: "Filling",
   })[key] || key;
 }
 

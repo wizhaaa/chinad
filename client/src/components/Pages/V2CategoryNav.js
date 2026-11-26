@@ -26,6 +26,10 @@ const CATEGORIES = [
   {key: "chow-mein",   label: "Chow Mein",      zh: "炒麵"},
   {key: "fried-rice",  label: "Fried Rice",     zh: "炒飯"},
   {key: "egg-foo",     label: "Egg Foo Young",  zh: "芙蓉蛋"},
+  {key: "mei-fun",     label: "Mei Fun",        zh: "米粉"},
+  {key: "udon",        label: "Udon",           zh: "烏冬"},
+  {key: "mu-shu",      label: "Mu Shu",         zh: "木須"},
+  {key: "diet",        label: "Diet",           zh: "輕食"},
   {key: "sides",       label: "Sides",          zh: "小菜"},
 ];
 

@@ -158,28 +158,26 @@ const MyEmail = ({order}) => {
           }
         };
         const itemSize = sizeToStr();
-        const itemOptions =
-          itemSize +
-          " " +
-          Object.entries(item.options)
-            .map(([key, value]) => {
-              if (key === "sizeValue") {
-                return "";
-              }
-              switch (value) {
-                case "Lunch":
-                  return "L";
-                case "Dinner":
-                  return "#";
-                case "White Rice":
-                  return "WR";
-                case "Fried Rice":
-                  return "FR";
-                default:
-                  return value;
-              }
-            })
-            .join(", ");
+        // Lunch/Dinner abbreviation goes next to the dish name (with the size)
+        const typeBadge =
+          item.options.type === "Lunch" ? "L"
+          : item.options.type === "Dinner" ? "#"
+          : "";
+        // Build the under-name options string from EVERYTHING except `type`
+        // and `sizeValue` (those are rendered up top on the dish-name row).
+        const itemOptions = Object.entries(item.options)
+          .filter(([key]) => key !== "sizeValue" && key !== "type")
+          .map(([, value]) => {
+            switch (value) {
+              case "White Rice":
+                return "WR";
+              case "Fried Rice":
+                return "FR";
+              default:
+                return value;
+            }
+          })
+          .join(", ");
         const itemTotalPrice = item.cartUnitPrice * item.quantity;
         const requestContent = (
           <>
@@ -195,7 +193,7 @@ const MyEmail = ({order}) => {
                   🍱
                   <b>
                     {" "}
-                    ({item.quantity}) {itemSize} {item.title}
+                    ({item.quantity}) {[itemSize, typeBadge].filter(Boolean).join(" ")} {item.title}
                   </b>
                 </h4>
               </div>

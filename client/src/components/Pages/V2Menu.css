@@ -2,6 +2,43 @@
    V2 MENU / CART / CHECKOUT — shares tokens from V2Home.css
    ========================================================= */
 
+/* === STORE CLOSED notice =====================================
+   Two flavors:
+     .v2-store-closed              → tight inline alert (e.g., above
+                                     a checkout button in the cart)
+     .v2-store-closed--banner      → wider page-top banner
+*/
+.v2-store-closed {
+  background: rgba(156, 42, 33, 0.06);
+  border: 1px solid rgba(156, 42, 33, 0.25);
+  border-left: 3px solid var(--v2-seal);
+  color: var(--v2-ink);
+  padding: 10px 14px;
+  border-radius: 4px;
+  font-family: var(--v2-sans);
+  font-size: 0.86rem;
+  line-height: 1.5;
+  margin: 0 0 14px;
+}
+.v2-store-closed strong {
+  color: var(--v2-seal);
+  font-weight: 600;
+  margin-right: 4px;
+}
+.v2-store-closed--banner {
+  margin: 16px 0 24px;
+  padding: 12px 18px;
+  font-size: 0.92rem;
+}
+
+/* checkout button when disabled (closed) */
+.v2-cart-checkout:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  background: var(--v2-ink-faint) !important;
+  pointer-events: none;
+}
+
 /* sticky top nav on menu / cart / checkout / confirmation routes.
    We add an explicit `v2-stickybar` class on the nav wrapper to avoid
    selector collisions with the other .v2-container elements below. */
